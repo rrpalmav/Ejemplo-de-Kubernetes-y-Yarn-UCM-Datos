@@ -1,0 +1,258 @@
+{
+  "name": "yk-micro-demo",
+  "services": {
+    "catalog": {
+      "image": "yk-app:v1",
+      "build": {
+        "context": "./services"
+      },
+      "environment": {
+        "ROLE": "catalog"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 12,
+        "start_period": "15s"
+      },
+      "mem_limit": "192m"
+    },
+    "orders": {
+      "image": "yk-app:v1",
+      "build": {
+        "context": "./services"
+      },
+      "environment": {
+        "ROLE": "orders",
+        "CATALOG_URL": "http://catalog:8080"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 12,
+        "start_period": "15s"
+      },
+      "mem_limit": "192m",
+      "volumes": [
+        "orders-data:/data"
+      ],
+      "depends_on": {
+        "catalog": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "gateway": {
+      "image": "yk-app:v1",
+      "build": {
+        "context": "./services"
+      },
+      "environment": {
+        "ROLE": "gateway",
+        "CATALOG_URL": "http://catalog:8080",
+        "ORDERS_URL": "http://orders:8080",
+        "ANALYTICS_URL": "http://analytics:8080"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 12,
+        "start_period": "15s"
+      },
+      "mem_limit": "192m",
+      "ports": [
+        "127.0.0.1:18080:8080"
+      ],
+      "depends_on": {
+        "catalog": {
+          "condition": "service_healthy"
+        },
+        "orders": {
+          "condition": "service_healthy"
+        },
+        "analytics": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "namenode": {
+      "image": "yk-hadoop:3.4.2",
+      "build": {
+        "context": ".",
+        "dockerfile": "infra/Dockerfile"
+      },
+      "hostname": "namenode",
+      "environment": {
+        "ROLE": "namenode"
+      },
+      "mem_limit": "768m",
+      "volumes": [
+        "nn-data:/data/nn"
+      ],
+      "ports": [
+        "127.0.0.1:19870:9870"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "hdfs",
+          "dfsadmin",
+          "-safemode",
+          "get"
+        ],
+        "interval": "10s",
+        "timeout": "8s",
+        "retries": 30,
+        "start_period": "30s"
+      }
+    },
+    "datanode": {
+      "image": "yk-hadoop:3.4.2",
+      "build": {
+        "context": ".",
+        "dockerfile": "infra/Dockerfile"
+      },
+      "hostname": "datanode",
+      "environment": {
+        "ROLE": "datanode"
+      },
+      "mem_limit": "768m",
+      "volumes": [
+        "dn-data:/data/dn"
+      ],
+      "depends_on": {
+        "namenode": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "hdfs dfsadmin -report | grep -q 'Live datanodes (1)'"
+        ],
+        "interval": "10s",
+        "timeout": "8s",
+        "retries": 30,
+        "start_period": "30s"
+      }
+    },
+    "resourcemanager": {
+      "image": "yk-hadoop:3.4.2",
+      "build": {
+        "context": ".",
+        "dockerfile": "infra/Dockerfile"
+      },
+      "hostname": "resourcemanager",
+      "environment": {
+        "ROLE": "resourcemanager"
+      },
+      "mem_limit": "768m",
+      "ports": [
+        "127.0.0.1:18088:8088"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://resourcemanager:8088/ws/v1/cluster/info"
+        ],
+        "interval": "10s",
+        "timeout": "8s",
+        "retries": 30,
+        "start_period": "30s"
+      }
+    },
+    "nodemanager": {
+      "image": "yk-hadoop:3.4.2",
+      "build": {
+        "context": ".",
+        "dockerfile": "infra/Dockerfile"
+      },
+      "hostname": "nodemanager",
+      "environment": {
+        "ROLE": "nodemanager"
+      },
+      "mem_limit": "3g",
+      "depends_on": {
+        "resourcemanager": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8042/ws/v1/node/info"
+        ],
+        "interval": "10s",
+        "timeout": "8s",
+        "retries": 30,
+        "start_period": "30s"
+      }
+    },
+    "analytics": {
+      "image": "yk-hadoop:3.4.2",
+      "build": {
+        "context": ".",
+        "dockerfile": "infra/Dockerfile"
+      },
+      "hostname": "analytics",
+      "environment": {
+        "ROLE": "analytics",
+        "ORDERS_URL": "http://orders:8080"
+      },
+      "mem_limit": "1g",
+      "depends_on": {
+        "orders": {
+          "condition": "service_healthy"
+        },
+        "namenode": {
+          "condition": "service_healthy"
+        },
+        "datanode": {
+          "condition": "service_healthy"
+        },
+        "nodemanager": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-fsS",
+          "http://localhost:8080/ready"
+        ],
+        "interval": "10s",
+        "timeout": "8s",
+        "retries": 30,
+        "start_period": "30s"
+      }
+    }
+  },
+  "volumes": {
+    "orders-data": {},
+    "nn-data": {},
+    "dn-data": {}
+  }
+}

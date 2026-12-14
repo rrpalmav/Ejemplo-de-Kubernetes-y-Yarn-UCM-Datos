@@ -1,0 +1,94 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "name": "yk-demo"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "service-urls",
+    "namespace": "yk-demo"
+  },
+  "data": {
+    "CATALOG_URL": "http://catalog:8080",
+    "ORDERS_URL": "http://orders:8080",
+    "ANALYTICS_URL": "http://analytics:8080"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "hadoop-config",
+    "namespace": "yk-demo"
+  },
+  "data": {
+    "capacity-scheduler.xml": "<?xml version=\"1.0\"?>\n<configuration>\n  <property><name>yarn.scheduler.capacity.root.queues</name><value>default</value></property>\n  <property><name>yarn.scheduler.capacity.root.default.capacity</name><value>100</value></property>\n  <property><name>yarn.scheduler.capacity.root.default.maximum-capacity</name><value>100</value></property>\n  <property><name>yarn.scheduler.capacity.maximum-am-resource-percent</name><value>0.5</value></property>\n</configuration>\n",
+    "core-site.xml": "<?xml version=\"1.0\"?>\n<configuration>\n  <property><name>fs.defaultFS</name><value>hdfs://namenode:9000</value></property>\n</configuration>\n",
+    "hdfs-site.xml": "<?xml version=\"1.0\"?>\n<configuration>\n  <property><name>dfs.replication</name><value>1</value></property>\n  <property><name>dfs.namenode.name.dir</name><value>/data/nn</value></property>\n  <property><name>dfs.datanode.data.dir</name><value>/data/dn</value></property>\n  <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>\n</configuration>\n",
+    "mapred-site.xml": "<?xml version=\"1.0\"?>\n<configuration>\n  <property><name>mapreduce.framework.name</name><value>yarn</value></property>\n  <property><name>mapreduce.application.classpath</name><value>/opt/hadoop/share/hadoop/mapreduce/*:/opt/hadoop/share/hadoop/mapreduce/lib/*</value></property>\n  <property><name>yarn.app.mapreduce.am.resource.mb</name><value>512</value></property>\n  <property><name>yarn.app.mapreduce.am.command-opts</name><value>-Xmx384m</value></property>\n  <property><name>mapreduce.map.memory.mb</name><value>512</value></property>\n  <property><name>mapreduce.map.java.opts</name><value>-Xmx256m</value></property>\n  <property><name>mapreduce.reduce.memory.mb</name><value>512</value></property>\n  <property><name>mapreduce.reduce.java.opts</name><value>-Xmx256m</value></property>\n</configuration>\n",
+    "yarn-site.xml": "<?xml version=\"1.0\"?>\n<configuration>\n  <property><name>yarn.resourcemanager.hostname</name><value>resourcemanager</value></property>\n  <property><name>yarn.nodemanager.aux-services</name><value>mapreduce_shuffle</value></property>\n  <property><name>yarn.nodemanager.env-whitelist</name><value>JAVA_HOME,HADOOP_COMMON_HOME,HADOOP_HDFS_HOME,HADOOP_CONF_DIR,HADOOP_YARN_HOME,HADOOP_MAPRED_HOME,PATH,LANG,TZ</value></property>\n  <property><name>yarn.nodemanager.resource.memory-mb</name><value>2048</value></property>\n  <property><name>yarn.nodemanager.resource.cpu-vcores</name><value>2</value></property>\n  <property><name>yarn.scheduler.minimum-allocation-mb</name><value>512</value></property>\n  <property><name>yarn.scheduler.maximum-allocation-mb</name><value>2048</value></property>\n  <property><name>yarn.scheduler.capacity.maximum-am-resource-percent</name><value>0.5</value></property>\n  <property><name>yarn.nodemanager.pmem-check-enabled</name><value>false</value></property>\n  <property><name>yarn.nodemanager.vmem-check-enabled</name><value>false</value></property>\n  <property><name>yarn.log-aggregation-enable</name><value>true</value></property>\n</configuration>\n"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "orders-data",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "nn-data",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "PersistentVolumeClaim",
+  "metadata": {
+    "name": "dn-data",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "accessModes": [
+      "ReadWriteOnce"
+    ],
+    "resources": {
+      "requests": {
+        "storage": "1Gi"
+      }
+    }
+  }
+}

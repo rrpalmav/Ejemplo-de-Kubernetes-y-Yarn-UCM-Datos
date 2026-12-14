@@ -1,0 +1,19 @@
+{
+  "id": "0b6456f8d2ec41f697861e281256991e",
+  "status": "SUCCEEDED",
+  "result": [
+    {
+      "product_id": "coffee",
+      "quantity": 1,
+      "revenue_cents": 500
+    },
+    {
+      "product_id": "tea",
+      "quantity": 2,
+      "revenue_cents": 700
+    }
+  ],
+  "hdfs_output": "/reports/0b6456f8d2ec41f697861e281256991e/output",
+  "application_id": "application_1797163055850_0001",
+  "log_tail": " occupied slots (ms)=18305\n\t\tTotal time spent by all reduces in occupied slots (ms)=5585\n\t\tTotal time spent by all map tasks (ms)=18305\n\t\tTotal time spent by all reduce tasks (ms)=5585\n\t\tTotal vcore-milliseconds taken by all map tasks=18305\n\t\tTotal vcore-milliseconds taken by all reduce tasks=5585\n\t\tTotal megabyte-milliseconds taken by all map tasks=9372160\n\t\tTotal megabyte-milliseconds taken by all reduce tasks=2859520\n\tMap-Reduce Framework\n\t\tMap input records=2\n\t\tMap output records=2\n\t\tMap output bytes=23\n\t\tMap output materialized bytes=39\n\t\tInput split bytes=264\n\t\tCombine input records=0\n\t\tCombine output records=0\n\t\tReduce input groups=2\n\t\tReduce shuffle bytes=39\n\t\tReduce input records=2\n\t\tReduce output records=2\n\t\tSpilled Records=4\n\t\tShuffled Maps =2\n\t\tFailed Shuffles=0\n\t\tMerged Map outputs=2\n\t\tGC time elapsed (ms)=405\n\t\tCPU time spent (ms)=1850\n\t\tPhysical memory (bytes) snapshot=654675968\n\t\tVirtual memory (bytes) snapshot=6232203264\n\t\tTotal committed heap usage (bytes)=355999744\n\t\tPeak Map Physical memory (bytes)=249761792\n\t\tPeak Map Virtual memory (bytes)=2076008448\n\t\tPeak Reduce Physical memory (bytes)=156172288\n\t\tPeak Reduce Virtual memory (bytes)=2081275904\n\tShuffle Errors\n\t\tBAD_ID=0\n\t\tCONNECTION=0\n\t\tIO_ERROR=0\n\t\tWRONG_LENGTH=0\n\t\tWRONG_MAP=0\n\t\tWRONG_REDUCE=0\n\tFile Input Format Counters \n\t\tBytes Read=329\n\tFile Output Format Counters \n\t\tBytes Written=23\n2026-12-13 11:59:54,396 INFO streaming.StreamJob: Output directory: /reports/0b6456f8d2ec41f697861e281256991e/output\n"
+}

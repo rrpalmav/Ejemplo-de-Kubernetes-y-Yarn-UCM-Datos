@@ -1,0 +1,1168 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "catalog",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 2,
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxUnavailable": 0,
+        "maxSurge": 1
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "catalog"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "catalog"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "catalog",
+            "image": "yk-app:v1",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "catalog"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "192Mi",
+                "cpu": "250m"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8080
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 8
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8080
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 15
+            }
+          }
+        ],
+        "automountServiceAccountToken": false
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "catalog",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "catalog"
+    },
+    "ports": [
+      {
+        "name": "p8080",
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "orders",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "orders"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "orders"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "orders",
+            "image": "yk-app:v1",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "orders"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "192Mi",
+                "cpu": "250m"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8080
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 8
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8080
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 15
+            },
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/data"
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "orders-data"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "orders",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "orders"
+    },
+    "ports": [
+      {
+        "name": "p8080",
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "gateway",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxUnavailable": 0,
+        "maxSurge": 1
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "gateway"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "gateway"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "yk-app:v1",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "gateway"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "192Mi",
+                "cpu": "250m"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8080
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 8
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8080
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 15
+            }
+          }
+        ],
+        "automountServiceAccountToken": false
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "gateway",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "gateway"
+    },
+    "ports": [
+      {
+        "name": "p8080",
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "namenode",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "namenode"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "namenode"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "namenode",
+            "image": "yk-hadoop:3.4.2",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "namenode"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "768Mi",
+                "cpu": "1"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 9870
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 10
+            },
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/data/nn"
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/capacity-scheduler.xml",
+                "subPath": "capacity-scheduler.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/core-site.xml",
+                "subPath": "core-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/hdfs-site.xml",
+                "subPath": "hdfs-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/mapred-site.xml",
+                "subPath": "mapred-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/yarn-site.xml",
+                "subPath": "yarn-site.xml",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "nn-data"
+            }
+          },
+          {
+            "name": "hadoop-config",
+            "configMap": {
+              "name": "hadoop-config"
+            }
+          }
+        ],
+        "hostname": "namenode"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "namenode",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "namenode"
+    },
+    "ports": [
+      {
+        "name": "p9000",
+        "port": 9000,
+        "targetPort": 9000
+      },
+      {
+        "name": "p9870",
+        "port": 9870,
+        "targetPort": 9870
+      }
+    ],
+    "clusterIP": "None"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "datanode",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "datanode"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "datanode"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "datanode",
+            "image": "yk-hadoop:3.4.2",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "datanode"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "768Mi",
+                "cpu": "1"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 9864
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 10
+            },
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/data/dn",
+                "subPath": "owned"
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/capacity-scheduler.xml",
+                "subPath": "capacity-scheduler.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/core-site.xml",
+                "subPath": "core-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/hdfs-site.xml",
+                "subPath": "hdfs-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/mapred-site.xml",
+                "subPath": "mapred-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/yarn-site.xml",
+                "subPath": "yarn-site.xml",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "dn-data"
+            }
+          },
+          {
+            "name": "hadoop-config",
+            "configMap": {
+              "name": "hadoop-config"
+            }
+          }
+        ],
+        "initContainers": [
+          {
+            "name": "prepare-data",
+            "image": "yk-app:v1",
+            "imagePullPolicy": "IfNotPresent",
+            "command": [
+              "python",
+              "-c",
+              "import os; os.makedirs('/volume/owned', exist_ok=True)"
+            ],
+            "volumeMounts": [
+              {
+                "name": "data",
+                "mountPath": "/volume"
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            }
+          }
+        ],
+        "hostname": "datanode"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "datanode",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "datanode"
+    },
+    "ports": [
+      {
+        "name": "p9864",
+        "port": 9864,
+        "targetPort": 9864
+      },
+      {
+        "name": "p9866",
+        "port": 9866,
+        "targetPort": 9866
+      },
+      {
+        "name": "p9867",
+        "port": 9867,
+        "targetPort": 9867
+      }
+    ],
+    "clusterIP": "None"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "resourcemanager",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "resourcemanager"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "resourcemanager"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "resourcemanager",
+            "image": "yk-hadoop:3.4.2",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "resourcemanager"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "768Mi",
+                "cpu": "1"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 8088
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 10
+            },
+            "volumeMounts": [
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/capacity-scheduler.xml",
+                "subPath": "capacity-scheduler.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/core-site.xml",
+                "subPath": "core-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/hdfs-site.xml",
+                "subPath": "hdfs-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/mapred-site.xml",
+                "subPath": "mapred-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/yarn-site.xml",
+                "subPath": "yarn-site.xml",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "hostname": "resourcemanager",
+        "volumes": [
+          {
+            "name": "hadoop-config",
+            "configMap": {
+              "name": "hadoop-config"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "resourcemanager",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "resourcemanager"
+    },
+    "ports": [
+      {
+        "name": "p8030",
+        "port": 8030,
+        "targetPort": 8030
+      },
+      {
+        "name": "p8031",
+        "port": 8031,
+        "targetPort": 8031
+      },
+      {
+        "name": "p8032",
+        "port": 8032,
+        "targetPort": 8032
+      },
+      {
+        "name": "p8033",
+        "port": 8033,
+        "targetPort": 8033
+      },
+      {
+        "name": "p8088",
+        "port": 8088,
+        "targetPort": 8088
+      }
+    ],
+    "clusterIP": "None"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "nodemanager",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "nodemanager"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "nodemanager"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "nodemanager",
+            "image": "yk-hadoop:3.4.2",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "nodemanager"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "3Gi",
+                "cpu": "1"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 8042
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 10
+            },
+            "volumeMounts": [
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/capacity-scheduler.xml",
+                "subPath": "capacity-scheduler.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/core-site.xml",
+                "subPath": "core-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/hdfs-site.xml",
+                "subPath": "hdfs-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/mapred-site.xml",
+                "subPath": "mapred-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/yarn-site.xml",
+                "subPath": "yarn-site.xml",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "hostname": "nodemanager",
+        "volumes": [
+          {
+            "name": "hadoop-config",
+            "configMap": {
+              "name": "hadoop-config"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "nodemanager",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "nodemanager"
+    },
+    "ports": [
+      {
+        "name": "p8042",
+        "port": 8042,
+        "targetPort": 8042
+      }
+    ],
+    "clusterIP": "None"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "analytics",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "analytics"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "analytics"
+        }
+      },
+      "spec": {
+        "securityContext": {
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "analytics",
+            "image": "yk-hadoop:3.4.2",
+            "imagePullPolicy": "IfNotPresent",
+            "env": [
+              {
+                "name": "ROLE",
+                "value": "analytics"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "service-urls"
+                }
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "1Gi",
+                "cpu": "1"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8080
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 8
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8080
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 15
+            },
+            "volumeMounts": [
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/capacity-scheduler.xml",
+                "subPath": "capacity-scheduler.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/core-site.xml",
+                "subPath": "core-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/hdfs-site.xml",
+                "subPath": "hdfs-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/mapred-site.xml",
+                "subPath": "mapred-site.xml",
+                "readOnly": true
+              },
+              {
+                "name": "hadoop-config",
+                "mountPath": "/opt/hadoop/etc/hadoop/yarn-site.xml",
+                "subPath": "yarn-site.xml",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "hostname": "analytics",
+        "volumes": [
+          {
+            "name": "hadoop-config",
+            "configMap": {
+              "name": "hadoop-config"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "analytics",
+    "namespace": "yk-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "analytics"
+    },
+    "ports": [
+      {
+        "name": "p8080",
+        "port": 8080,
+        "targetPort": 8080
+      }
+    ]
+  }
+}

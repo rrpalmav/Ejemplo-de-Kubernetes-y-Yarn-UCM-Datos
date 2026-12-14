@@ -1,0 +1,44 @@
+VALIDACION DEL PROYECTO - 13 de diciembre de 2026
+
+Entorno utilizado:
+Windows 11, Docker Desktop (motor 29.5.3), Minikube 1.39.0,
+Kubernetes 1.37.0 y cliente compatible suministrado por Minikube.
+Hadoop 3.4.2 y Java 11. Microservicios Python y Hadoop Streaming.
+
+Pruebas realizadas:
+1. Cinco pruebas locales pasaron: precios del catalogo, persistencia de
+   pedidos entre solicitudes, entradas invalidas, errores de dependencias
+   y suma mapper/reducer.
+2. Docker Compose: ocho servicios saludables. Informe real MapReduce
+   application_1797162490398_0001, FINISHED / SUCCEEDED.
+   Totales verificados contra los pedidos: cafe 3 unidades / 1500 centimos,
+   te 6 unidades / 2100 centimos. Se acumularon pedidos durante los ensayos.
+3. Kubernetes: ocho Deployments y sus Services, tres PVC Bound,
+   dos replicas iniciales del catalogo. Informe real sobre HDFS/YARN
+   application_1797163055850_0001, FINISHED / SUCCEEDED.
+   Totales: cafe 1 unidad / 500 centimos y te 2 unidades / 700 centimos.
+4. Catalogo escalado a tres replicas. Se elimino un pod y el ReplicaSet
+   creo un reemplazo con un UID distinto, recuperando tres replicas.
+5. Actualizacion del catalogo a yk-app:v2 completada.
+6. Imagen yk-app:no-existe: se observo el fallo de descarga y el timeout
+   esperado del rollout. Rollback explicito a v2 con tres replicas
+   disponibles, comprobado en el Deployment guardado.
+7. XML y JSON/YAML validos. Cuatro scripts PowerShell sin errores
+   de sintaxis. La presentacion tiene 39 diapositivas y fuentes en notas.
+
+Evidencias en evidence/:
+- compose-informe.json y yarn-estado.txt
+- kubernetes-informe.json y k8s-yarn-estado.txt
+- k8s-pods-antes.json y k8s-pods-despues.json
+- k8s-actualizado-v2.json, k8s-error-imagen.json y k8s-rollback.json
+- k8s-recursos.json y compose-servicios.json
+
+Los datos y las IP de esas evidencias pertenecen al ensayo. En otra
+ejecucion los identificadores, nombres, totales acumulados y tiempos
+pueden cambiar. check-demo.ps1 compara con los pedidos actuales.
+
+Limites de la validacion:
+No se probaron carga, alta disponibilidad entre nodos, recuperacion
+ante perdida de disco, seguridad productiva ni restauracion de backups.
+El proyecto es un entorno academico de un nodo con los limites descritos
+en README.md. Las sondas por si solas no prueban la correccion del calculo.

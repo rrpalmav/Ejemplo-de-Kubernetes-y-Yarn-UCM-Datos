@@ -1,0 +1,24 @@
+Application Report : 
+	Application-Id : application_1797162490398_0001
+	Application-Name : ventas-eebf01fd61d244c1ab06e97f7a0a9280
+	Application-Type : MAPREDUCE
+	User : hadoop
+	Queue : root.default
+	Application Priority : 0
+	Start-Time : 1797162615904
+	Finish-Time : 1797162641431
+	Progress : 100%
+	State : FINISHED
+	Final-State : SUCCEEDED
+	Tracking-URL : http://nodemanager:19888/jobhistory/job/job_1797162490398_0001
+	RPC Port : 37539
+	AM Host : nodemanager
+	Aggregate Resource Allocation : 25607 MB-seconds, 48 vcore-seconds
+	Aggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds
+	Log Aggregation Status : SUCCEEDED
+	Diagnostics : 
+	Unmanaged Application : false
+	Application Node Label Expression : <Not set>
+	AM container Node Label Expression : <DEFAULT_PARTITION>
+	TimeoutType : LIFETIME	ExpiryTime : UNLIMITED	RemainingTime : -1seconds
+

@@ -1,0 +1,19 @@
+{
+  "id": "eebf01fd61d244c1ab06e97f7a0a9280",
+  "status": "SUCCEEDED",
+  "result": [
+    {
+      "product_id": "coffee",
+      "quantity": 3,
+      "revenue_cents": 1500
+    },
+    {
+      "product_id": "tea",
+      "quantity": 6,
+      "revenue_cents": 2100
+    }
+  ],
+  "hdfs_output": "/reports/eebf01fd61d244c1ab06e97f7a0a9280/output",
+  "application_id": "application_1797162490398_0001",
+  "log_tail": "occupied slots (ms)=10342\n\t\tTotal time spent by all reduces in occupied slots (ms)=5546\n\t\tTotal time spent by all map tasks (ms)=10342\n\t\tTotal time spent by all reduce tasks (ms)=5546\n\t\tTotal vcore-milliseconds taken by all map tasks=10342\n\t\tTotal vcore-milliseconds taken by all reduce tasks=5546\n\t\tTotal megabyte-milliseconds taken by all map tasks=5295104\n\t\tTotal megabyte-milliseconds taken by all reduce tasks=2839552\n\tMap-Reduce Framework\n\t\tMap input records=6\n\t\tMap output records=6\n\t\tMap output bytes=69\n\t\tMap output materialized bytes=93\n\t\tInput split bytes=264\n\t\tCombine input records=0\n\t\tCombine output records=0\n\t\tReduce input groups=2\n\t\tReduce shuffle bytes=93\n\t\tReduce input records=6\n\t\tReduce output records=2\n\t\tSpilled Records=12\n\t\tShuffled Maps =2\n\t\tFailed Shuffles=0\n\t\tMerged Map outputs=2\n\t\tGC time elapsed (ms)=154\n\t\tCPU time spent (ms)=4050\n\t\tPhysical memory (bytes) snapshot=778006528\n\t\tVirtual memory (bytes) snapshot=6524964864\n\t\tTotal committed heap usage (bytes)=379584512\n\t\tPeak Map Physical memory (bytes)=297132032\n\t\tPeak Map Virtual memory (bytes)=2178981888\n\t\tPeak Reduce Physical memory (bytes)=187969536\n\t\tPeak Reduce Virtual memory (bytes)=2176417792\n\tShuffle Errors\n\t\tBAD_ID=0\n\t\tCONNECTION=0\n\t\tIO_ERROR=0\n\t\tWRONG_LENGTH=0\n\t\tWRONG_MAP=0\n\t\tWRONG_REDUCE=0\n\tFile Input Format Counters \n\t\tBytes Read=986\n\tFile Output Format Counters \n\t\tBytes Written=25\n2026-12-13 11:50:42,679 INFO streaming.StreamJob: Output directory: /reports/eebf01fd61d244c1ab06e97f7a0a9280/output\n"
+}

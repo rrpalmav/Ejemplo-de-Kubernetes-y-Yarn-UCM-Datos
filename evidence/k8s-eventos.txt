@@ -1,0 +1,175 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                  MESSAGE
+7m56s       Normal    ProvisioningSucceeded   persistentvolumeclaim/orders-data       Successfully provisioned volume pvc-b9e9447c-23d7-4fad-8152-7b00ae466d10
+7m56s       Normal    ExternalProvisioning    persistentvolumeclaim/dn-data           Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+7m56s       Normal    Provisioning            persistentvolumeclaim/dn-data           External provisioner is provisioning volume for claim "yk-demo/dn-data"
+7m56s       Normal    ProvisioningSucceeded   persistentvolumeclaim/dn-data           Successfully provisioned volume pvc-6831d7d2-eec4-4f71-b870-1a1b87ed658f
+7m56s       Normal    ExternalProvisioning    persistentvolumeclaim/nn-data           Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+7m56s       Normal    Provisioning            persistentvolumeclaim/nn-data           External provisioner is provisioning volume for claim "yk-demo/nn-data"
+7m56s       Normal    ProvisioningSucceeded   persistentvolumeclaim/nn-data           Successfully provisioned volume pvc-e2673e6e-3192-4a3c-a138-3c900b427372
+7m56s       Normal    ExternalProvisioning    persistentvolumeclaim/orders-data       Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+7m56s       Normal    Provisioning            persistentvolumeclaim/orders-data       External provisioner is provisioning volume for claim "yk-demo/orders-data"
+7m55s       Normal    Pulled                  pod/catalog-5f859d875f-sxrkh            Container image "yk-app:v1" already present on machine and can be accessed by the pod
+7m55s       Normal    ScalingReplicaSet       deployment/namenode                     Scaled up replica set namenode-567ff9c6f4 from 0 to 1
+7m55s       Normal    Scheduled               pod/datanode-7b458c857c-s9sdg           Successfully assigned yk-demo/datanode-7b458c857c-s9sdg to yk-demo
+7m55s       Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-5f859d875f from 0 to 2
+7m55s       Normal    ScalingReplicaSet       deployment/orders                       Scaled up replica set orders-6fdf75c95d from 0 to 1
+7m55s       Normal    SuccessfulCreate        replicaset/datanode-7b458c857c          Created pod: datanode-7b458c857c-s9sdg
+7m55s       Normal    Scheduled               pod/namenode-567ff9c6f4-t75q7           Successfully assigned yk-demo/namenode-567ff9c6f4-t75q7 to yk-demo
+7m55s       Normal    SuccessfulCreate        replicaset/catalog-5f859d875f           Created pod: catalog-5f859d875f-sxrkh
+7m55s       Normal    SuccessfulCreate        replicaset/gateway-68f6b9dd             Created pod: gateway-68f6b9dd-k79sp
+7m55s       Normal    Pulled                  pod/gateway-68f6b9dd-k79sp              Container image "yk-app:v1" already present on machine and can be accessed by the pod
+7m55s       Normal    SuccessfulCreate        replicaset/orders-6fdf75c95d            Created pod: orders-6fdf75c95d-xcsvp
+7m55s       Normal    SuccessfulCreate        replicaset/catalog-5f859d875f           Created pod: catalog-5f859d875f-k59md
+7m55s       Normal    ScalingReplicaSet       deployment/datanode                     Scaled up replica set datanode-7b458c857c from 0 to 1
+7m55s       Normal    Started                 pod/catalog-5f859d875f-sxrkh            Container started
+7m55s       Normal    Scheduled               pod/orders-6fdf75c95d-xcsvp             Successfully assigned yk-demo/orders-6fdf75c95d-xcsvp to yk-demo
+7m55s       Normal    ScalingReplicaSet       deployment/nodemanager                  Scaled up replica set nodemanager-5954c57897 from 0 to 1
+7m55s       Normal    SuccessfulCreate        replicaset/nodemanager-5954c57897       Created pod: nodemanager-5954c57897-q97jw
+7m55s       Normal    Created                 pod/catalog-5f859d875f-sxrkh            Container created
+7m55s       Normal    Scheduled               pod/catalog-5f859d875f-sxrkh            Successfully assigned yk-demo/catalog-5f859d875f-sxrkh to yk-demo
+7m55s       Normal    ScalingReplicaSet       deployment/resourcemanager              Scaled up replica set resourcemanager-95cf9df from 0 to 1
+7m55s       Normal    Scheduled               pod/nodemanager-5954c57897-q97jw        Successfully assigned yk-demo/nodemanager-5954c57897-q97jw to yk-demo
+7m55s       Normal    Scheduled               pod/resourcemanager-95cf9df-8dddn       Successfully assigned yk-demo/resourcemanager-95cf9df-8dddn to yk-demo
+7m55s       Normal    SuccessfulCreate        replicaset/resourcemanager-95cf9df      Created pod: resourcemanager-95cf9df-8dddn
+7m55s       Normal    Scheduled               pod/gateway-68f6b9dd-k79sp              Successfully assigned yk-demo/gateway-68f6b9dd-k79sp to yk-demo
+7m55s       Normal    Started                 pod/catalog-5f859d875f-k59md            Container started
+7m55s       Normal    ScalingReplicaSet       deployment/gateway                      Scaled up replica set gateway-68f6b9dd from 0 to 1
+7m55s       Normal    Created                 pod/catalog-5f859d875f-k59md            Container created
+7m55s       Normal    SuccessfulCreate        replicaset/namenode-567ff9c6f4          Created pod: namenode-567ff9c6f4-t75q7
+7m55s       Normal    Pulled                  pod/catalog-5f859d875f-k59md            Container image "yk-app:v1" already present on machine and can be accessed by the pod
+7m55s       Normal    Scheduled               pod/catalog-5f859d875f-k59md            Successfully assigned yk-demo/catalog-5f859d875f-k59md to yk-demo
+7m54s       Normal    Scheduled               pod/analytics-7f64cbfcbb-bscnn          Successfully assigned yk-demo/analytics-7f64cbfcbb-bscnn to yk-demo
+7m54s       Normal    ScalingReplicaSet       deployment/analytics                    Scaled up replica set analytics-7f64cbfcbb from 0 to 1
+7m54s       Normal    SuccessfulCreate        replicaset/analytics-7f64cbfcbb         Created pod: analytics-7f64cbfcbb-bscnn
+7m53s       Normal    Started                 pod/gateway-68f6b9dd-k79sp              Container started
+7m53s       Normal    Pulled                  pod/namenode-567ff9c6f4-t75q7           Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+7m14s       Normal    Pulled                  pod/datanode-7b458c857c-s9sdg           Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+7m53s       Normal    Created                 pod/gateway-68f6b9dd-k79sp              Container created
+7m53s       Normal    Pulled                  pod/orders-6fdf75c95d-xcsvp             Container image "yk-app:v1" already present on machine and can be accessed by the pod
+7m53s       Normal    Pulled                  pod/nodemanager-5954c57897-q97jw        Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+7m53s       Normal    Pulled                  pod/resourcemanager-95cf9df-8dddn       Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+7m52s       Normal    Started                 pod/resourcemanager-95cf9df-8dddn       Container started
+7m52s       Normal    Started                 pod/nodemanager-5954c57897-q97jw        Container started
+7m52s       Normal    Created                 pod/resourcemanager-95cf9df-8dddn       Container created
+7m52s       Normal    Started                 pod/analytics-7f64cbfcbb-bscnn          Container started
+7m14s       Normal    Created                 pod/datanode-7b458c857c-s9sdg           Container created
+7m52s       Normal    Started                 pod/namenode-567ff9c6f4-t75q7           Container started
+7m14s       Normal    Started                 pod/datanode-7b458c857c-s9sdg           Container started
+7m52s       Normal    Started                 pod/orders-6fdf75c95d-xcsvp             Container started
+7m52s       Normal    Created                 pod/nodemanager-5954c57897-q97jw        Container created
+7m52s       Normal    Created                 pod/analytics-7f64cbfcbb-bscnn          Container created
+7m52s       Normal    Pulled                  pod/analytics-7f64cbfcbb-bscnn          Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+7m52s       Normal    Created                 pod/namenode-567ff9c6f4-t75q7           Container created
+7m52s       Normal    Created                 pod/orders-6fdf75c95d-xcsvp             Container created
+7m13s       Warning   BackOff                 pod/datanode-7b458c857c-s9sdg           Back-off restarting failed container datanode in pod datanode-7b458c857c-s9sdg_yk-demo(29ef6acb-78cf-4de6-8485-8871def676bd)
+7m36s       Warning   Unhealthy               pod/analytics-7f64cbfcbb-bscnn          Readiness probe failed: Get "http://10.244.0.11:8080/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+7m32s       Warning   Unhealthy               pod/analytics-7f64cbfcbb-bscnn          Readiness probe failed: HTTP probe failed with statuscode: 503
+6m34s       Normal    Pulled                  pod/datanode-6754cd4f6c-h2htc           Container image "yk-app:v1" already present on machine and can be accessed by the pod
+6m34s       Normal    ScalingReplicaSet       deployment/datanode                     Scaled down replica set datanode-7b458c857c from 1 to 0
+6m34s       Normal    ScalingReplicaSet       deployment/datanode                     Scaled up replica set datanode-6754cd4f6c from 0 to 1
+6m34s       Normal    Scheduled               pod/datanode-6754cd4f6c-h2htc           Successfully assigned yk-demo/datanode-6754cd4f6c-h2htc to yk-demo
+6m34s       Normal    Created                 pod/datanode-6754cd4f6c-h2htc           Container created
+6m34s       Normal    SuccessfulCreate        replicaset/datanode-6754cd4f6c          Created pod: datanode-6754cd4f6c-h2htc
+6m34s       Normal    SuccessfulDelete        replicaset/datanode-7b458c857c          Deleted pod: datanode-7b458c857c-s9sdg
+6m33s       Normal    Pulled                  pod/datanode-6754cd4f6c-h2htc           Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+6m33s       Normal    Started                 pod/datanode-6754cd4f6c-h2htc           Container started
+6m33s       Normal    Created                 pod/datanode-6754cd4f6c-h2htc           Container created
+6m32s       Normal    Started                 pod/datanode-6754cd4f6c-h2htc           Container started
+5m3s        Normal    ScalingReplicaSet       deployment/namenode                     Scaled down replica set namenode-567ff9c6f4 from 1 to 0
+5m3s        Normal    SuccessfulDelete        replicaset/namenode-567ff9c6f4          Deleted pod: namenode-567ff9c6f4-t75q7
+5m3s        Normal    Killing                 pod/namenode-567ff9c6f4-t75q7           Stopping container namenode
+5m2s        Normal    Killing                 pod/datanode-6754cd4f6c-h2htc           Stopping container datanode
+5m2s        Normal    SuccessfulCreate        replicaset/resourcemanager-7cbd786bd8   Created pod: resourcemanager-7cbd786bd8-2qgqz
+5m2s        Normal    ScalingReplicaSet       deployment/resourcemanager              Scaled up replica set resourcemanager-7cbd786bd8 from 0 to 1
+5m2s        Normal    ScalingReplicaSet       deployment/resourcemanager              Scaled down replica set resourcemanager-95cf9df from 1 to 0
+5m2s        Normal    ScalingReplicaSet       deployment/namenode                     Scaled up replica set namenode-9796cb9c from 0 to 1
+5m2s        Normal    Killing                 pod/nodemanager-5954c57897-q97jw        Stopping container nodemanager
+5m2s        Normal    Scheduled               pod/analytics-5b86c7ff65-wt62v          Successfully assigned yk-demo/analytics-5b86c7ff65-wt62v to yk-demo
+5m2s        Normal    SuccessfulDelete        replicaset/nodemanager-5954c57897       Deleted pod: nodemanager-5954c57897-q97jw
+5m2s        Normal    SuccessfulDelete        replicaset/datanode-6754cd4f6c          Deleted pod: datanode-6754cd4f6c-h2htc
+5m2s        Normal    Killing                 pod/resourcemanager-95cf9df-8dddn       Stopping container resourcemanager
+5m2s        Normal    ScalingReplicaSet       deployment/nodemanager                  Scaled down replica set nodemanager-5954c57897 from 1 to 0
+5m2s        Normal    ScalingReplicaSet       deployment/analytics                    Scaled up replica set analytics-5b86c7ff65 from 0 to 1
+5m2s        Normal    SuccessfulCreate        replicaset/analytics-5b86c7ff65         Created pod: analytics-5b86c7ff65-wt62v
+5m2s        Normal    Scheduled               pod/resourcemanager-7cbd786bd8-2qgqz    Successfully assigned yk-demo/resourcemanager-7cbd786bd8-2qgqz to yk-demo
+5m2s        Normal    ScalingReplicaSet       deployment/analytics                    Scaled down replica set analytics-7f64cbfcbb from 1 to 0
+5m2s        Normal    SuccessfulDelete        replicaset/analytics-7f64cbfcbb         Deleted pod: analytics-7f64cbfcbb-bscnn
+5m2s        Normal    Scheduled               pod/datanode-7bc6fd495d-869r7           Successfully assigned yk-demo/datanode-7bc6fd495d-869r7 to yk-demo
+5m2s        Warning   Unhealthy               pod/analytics-7f64cbfcbb-bscnn          Readiness probe failed: Get "http://10.244.0.11:8080/ready": EOF
+5m2s        Normal    SuccessfulCreate        replicaset/namenode-9796cb9c            Created pod: namenode-9796cb9c-dpfzg
+5m2s        Normal    ScalingReplicaSet       deployment/datanode                     Scaled up replica set datanode-7bc6fd495d from 0 to 1
+5m2s        Normal    SuccessfulDelete        replicaset/resourcemanager-95cf9df      Deleted pod: resourcemanager-95cf9df-8dddn
+5m2s        Normal    Scheduled               pod/namenode-9796cb9c-dpfzg             Successfully assigned yk-demo/namenode-9796cb9c-dpfzg to yk-demo
+5m2s        Normal    ScalingReplicaSet       deployment/datanode                     Scaled down replica set datanode-6754cd4f6c from 1 to 0
+5m2s        Normal    SuccessfulCreate        replicaset/datanode-7bc6fd495d          Created pod: datanode-7bc6fd495d-869r7
+5m2s        Normal    Killing                 pod/analytics-7f64cbfcbb-bscnn          Stopping container analytics
+5m1s        Normal    Started                 pod/analytics-5b86c7ff65-wt62v          Container started
+5m1s        Normal    Pulled                  pod/resourcemanager-7cbd786bd8-2qgqz    Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+5m1s        Normal    Started                 pod/namenode-9796cb9c-dpfzg             Container started
+5m1s        Normal    Started                 pod/datanode-7bc6fd495d-869r7           Container started
+5m1s        Normal    Pulled                  pod/datanode-7bc6fd495d-869r7           Container image "yk-app:v1" already present on machine and can be accessed by the pod
+5m1s        Normal    Created                 pod/resourcemanager-7cbd786bd8-2qgqz    Container created
+5m1s        Normal    Started                 pod/resourcemanager-7cbd786bd8-2qgqz    Container started
+5m1s        Normal    Pulled                  pod/namenode-9796cb9c-dpfzg             Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+5m1s        Normal    Created                 pod/datanode-7bc6fd495d-869r7           Container created
+5m1s        Normal    Created                 pod/analytics-5b86c7ff65-wt62v          Container created
+5m1s        Normal    Created                 pod/namenode-9796cb9c-dpfzg             Container created
+5m1s        Normal    Pulled                  pod/analytics-5b86c7ff65-wt62v          Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+5m          Normal    Created                 pod/datanode-7bc6fd495d-869r7           Container created
+5m          Normal    Started                 pod/datanode-7bc6fd495d-869r7           Container started
+5m          Normal    Pulled                  pod/datanode-7bc6fd495d-869r7           Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+4m32s       Warning   Unhealthy               pod/analytics-5b86c7ff65-wt62v          Readiness probe failed: HTTP probe failed with statuscode: 503
+4m34s       Normal    ScalingReplicaSet       deployment/nodemanager                  Scaled up replica set nodemanager-87cff7dd4 from 0 to 1
+4m34s       Normal    SuccessfulCreate        replicaset/nodemanager-87cff7dd4        Created pod: nodemanager-87cff7dd4-8bm48
+4m34s       Normal    Scheduled               pod/nodemanager-87cff7dd4-8bm48         Successfully assigned yk-demo/nodemanager-87cff7dd4-8bm48 to yk-demo
+4m33s       Normal    Created                 pod/nodemanager-87cff7dd4-8bm48         Container created
+4m33s       Normal    Pulled                  pod/nodemanager-87cff7dd4-8bm48         Container image "yk-hadoop:3.4.2" already present on machine and can be accessed by the pod
+4m33s       Normal    Started                 pod/nodemanager-87cff7dd4-8bm48         Container started
+3m11s       Warning   Unhealthy               pod/analytics-5b86c7ff65-wt62v          Readiness probe failed: Get "http://10.244.0.15:8080/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m17s       Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-5f859d875f from 2 to 3
+2m17s       Normal    SuccessfulCreate        replicaset/catalog-5f859d875f           Created pod: catalog-5f859d875f-89lzf
+2m17s       Normal    Scheduled               pod/catalog-5f859d875f-89lzf            Successfully assigned yk-demo/catalog-5f859d875f-89lzf to yk-demo
+2m17s       Normal    Started                 pod/catalog-5f859d875f-89lzf            Container started
+2m17s       Normal    Pulled                  pod/catalog-5f859d875f-89lzf            Container image "yk-app:v1" already present on machine and can be accessed by the pod
+2m17s       Normal    Created                 pod/catalog-5f859d875f-89lzf            Container created
+2m7s        Normal    Started                 pod/catalog-5f859d875f-k7gsw            Container started
+2m7s        Normal    Killing                 pod/catalog-5f859d875f-89lzf            Stopping container catalog
+2m7s        Normal    Scheduled               pod/catalog-5f859d875f-k7gsw            Successfully assigned yk-demo/catalog-5f859d875f-k7gsw to yk-demo
+2m7s        Normal    Pulled                  pod/catalog-5f859d875f-k7gsw            Container image "yk-app:v1" already present on machine and can be accessed by the pod
+2m7s        Normal    Created                 pod/catalog-5f859d875f-k7gsw            Container created
+2m7s        Normal    SuccessfulCreate        replicaset/catalog-5f859d875f           Created pod: catalog-5f859d875f-k7gsw
+87s         Normal    Scheduled               pod/catalog-548bdc4496-khwlq            Successfully assigned yk-demo/catalog-548bdc4496-khwlq to yk-demo
+87s         Normal    Started                 pod/catalog-548bdc4496-khwlq            Container started
+87s         Normal    Created                 pod/catalog-548bdc4496-khwlq            Container created
+87s         Normal    SuccessfulCreate        replicaset/catalog-548bdc4496           Created pod: catalog-548bdc4496-khwlq
+87s         Normal    Pulled                  pod/catalog-548bdc4496-khwlq            Container image "yk-app:v2" already present on machine and can be accessed by the pod
+87s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-548bdc4496 from 0 to 1
+76s         Normal    Created                 pod/catalog-548bdc4496-vvkxp            Container created
+76s         Normal    Started                 pod/catalog-548bdc4496-vvkxp            Container started
+76s         Normal    Pulled                  pod/catalog-548bdc4496-vvkxp            Container image "yk-app:v2" already present on machine and can be accessed by the pod
+76s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled down replica set catalog-5f859d875f from 3 to 2
+76s         Normal    Scheduled               pod/catalog-548bdc4496-vvkxp            Successfully assigned yk-demo/catalog-548bdc4496-vvkxp to yk-demo
+76s         Normal    SuccessfulDelete        replicaset/catalog-5f859d875f           Deleted pod: catalog-5f859d875f-k7gsw
+76s         Normal    Killing                 pod/catalog-5f859d875f-k7gsw            Stopping container catalog
+76s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-548bdc4496 from 1 to 2
+76s         Normal    SuccessfulCreate        replicaset/catalog-548bdc4496           Created pod: catalog-548bdc4496-vvkxp
+67s         Normal    Started                 pod/catalog-548bdc4496-cl8z5            Container started
+67s         Normal    Killing                 pod/catalog-5f859d875f-k59md            Stopping container catalog
+67s         Normal    Scheduled               pod/catalog-548bdc4496-cl8z5            Successfully assigned yk-demo/catalog-548bdc4496-cl8z5 to yk-demo
+67s         Normal    SuccessfulCreate        replicaset/catalog-548bdc4496           Created pod: catalog-548bdc4496-cl8z5
+67s         Normal    Pulled                  pod/catalog-548bdc4496-cl8z5            Container image "yk-app:v2" already present on machine and can be accessed by the pod
+67s         Normal    Created                 pod/catalog-548bdc4496-cl8z5            Container created
+67s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled down replica set catalog-5f859d875f from 2 to 1
+67s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-548bdc4496 from 2 to 3
+67s         Normal    SuccessfulDelete        replicaset/catalog-5f859d875f           Deleted pod: catalog-5f859d875f-k59md
+56s         Normal    Killing                 pod/catalog-5f859d875f-sxrkh            Stopping container catalog
+56s         Normal    SuccessfulDelete        replicaset/catalog-5f859d875f           Deleted pod: catalog-5f859d875f-sxrkh
+56s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled down replica set catalog-5f859d875f from 1 to 0
+36s         Normal    Scheduled               pod/catalog-56669b5b44-8794f            Successfully assigned yk-demo/catalog-56669b5b44-8794f to yk-demo
+22s         Normal    Pulling                 pod/catalog-56669b5b44-8794f            Pulling image "yk-app:no-existe"
+36s         Normal    SuccessfulCreate        replicaset/catalog-56669b5b44           Created pod: catalog-56669b5b44-8794f
+36s         Normal    ScalingReplicaSet       deployment/catalog                      Scaled up replica set catalog-56669b5b44 from 0 to 1
+10s         Normal    BackOff                 pod/catalog-56669b5b44-8794f            Back-off pulling image "yk-app:no-existe"
+21s         Warning   Failed                  pod/catalog-56669b5b44-8794f            Error: ErrImagePull
+10s         Warning   Failed                  pod/catalog-56669b5b44-8794f            Error: ImagePullBackOff
+21s         Warning   Failed                  pod/catalog-56669b5b44-8794f            Failed to pull image "yk-app:no-existe": failed to pull and unpack image "docker.io/library/yk-app:no-existe": failed to resolve reference "docker.io/library/yk-app:no-existe": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
